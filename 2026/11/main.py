@@ -1,6 +1,7 @@
 FILE = "input.txt"
 INITIAL_VALUE = 2026
 
+
 def main():
     print("=========Advent of Code Day 11=========")
     instructions = read_file()
@@ -9,7 +10,8 @@ def main():
     forward_index = forward_run(acc, instructions)
     print("Ending Location:", forward_index)
     number_of_indices = counting_run(acc, instructions)
-    print("Number of Starting Locations:", number_of_indices[(INITIAL_VALUE, INITIAL_VALUE+1)])
+    print("Number of Starting Locations:",
+          number_of_indices[(INITIAL_VALUE, INITIAL_VALUE+1)])
 
 
 def forward_run(acc, instructions):
@@ -36,7 +38,8 @@ def forward_run(acc, instructions):
 
 
 def counting_run(acc, instrutions):
-    ranges = {(float("-inf"), float("inf")): 1} # Inclusive lower, exclusive upper like python ranges
+    # Inclusive lower, exclusive upper like python ranges
+    ranges = {(float("-inf"), float("inf")): 1}
     for i in instrutions:
         words = i.split(" ")
         operator = words[3]
@@ -53,7 +56,7 @@ def counting_run(acc, instrutions):
             # Split at benchmark
             for r in ranges:
                 if r[0] <= benchmark and r[1] > benchmark + 1:
-                    first = (r[0], benchmark + 1) 
+                    first = (r[0], benchmark + 1)
                     second = (benchmark + 1, r[1])
                     new_ranges = soft_set(new_ranges, first, ranges[r])
                     new_ranges = soft_set(new_ranges, second, ranges[r])
@@ -65,16 +68,18 @@ def counting_run(acc, instrutions):
             if operator == "+":
                 for r in ranges:
                     if r[0] > benchmark:
-                        new_ranges = soft_set(new_ranges, add(r, changer), ranges[r])
+                        new_ranges = soft_set(
+                            new_ranges, add(r, changer), ranges[r])
                     else:
                         new_ranges = soft_set(new_ranges, r, ranges[r])
             if operator == "-":
                 for r in ranges:
                     if r[0] > benchmark:
-                        new_ranges = soft_set(new_ranges, subtract(r, changer), ranges[r])
+                        new_ranges = soft_set(
+                            new_ranges, subtract(r, changer), ranges[r])
                     else:
                         new_ranges = soft_set(new_ranges, r, ranges[r])
-            ranges = new_ranges           
+            ranges = new_ranges
         if comparitor == "<":
             new_ranges = {}
             for r in ranges:
@@ -90,17 +95,19 @@ def counting_run(acc, instrutions):
             if operator == "+":
                 for r in ranges:
                     if r[1] <= benchmark:
-                        new_ranges = soft_set(new_ranges, add(r, changer), ranges[r])
+                        new_ranges = soft_set(
+                            new_ranges, add(r, changer), ranges[r])
                     else:
                         new_ranges = soft_set(new_ranges, r, ranges[r])
             if operator == "-":
                 for r in ranges:
                     if r[1] <= benchmark:
-                        new_ranges = soft_set(new_ranges, subtract(r, changer), ranges[r])
+                        new_ranges = soft_set(
+                            new_ranges, subtract(r, changer), ranges[r])
                     else:
                         new_ranges = soft_set(new_ranges, r, ranges[r])
             ranges = new_ranges
-        ranges = merge(ranges)      
+        ranges = merge(ranges)
     return ranges
 
 
@@ -164,5 +171,5 @@ def test():
     print(subtract((0, 100), 100))
 
 
-test()
+# test()
 main()
